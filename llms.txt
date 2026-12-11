@@ -1,0 +1,46 @@
+# DirectHost Finder
+
+> Free, public documentation of a contact-discovery workflow for travel listings: from an Airbnb, Tripadvisor, Klook, MyRealTrip, GetYourGuide, Viator, KKday, Creatrip, Agoda or Booking.com page to the operator's own published business channels — WhatsApp, Instagram, KakaoTalk, Naver Place or blog, LINE, email, official website — scored by independent sources, with an inquiry draft in the operator's language.
+
+DirectHost Finder exists for two readers: a traveller who wants to ask the operator a question the booking form cannot answer, and an AI agent asked to find "the host's official contact" for a listing. It is documentation only. The DirectHost browser extension is a separate paid product ($19, one-time, 14-day refund) whose source code is not published. Everything here is MIT licensed.
+
+Scope: public sources only — the listing page as a logged-out visitor sees it, the operator's own public website, public search results. No logins, no private data, no bulk collection. The workflow does not encourage breaking platform terms, does not promise a lower price, and recommends booking on the platform when payment protection and cancellation terms matter.
+
+## Docs
+
+- [README](https://github.com/ckd6020-eng/directhost-finder/blob/main/README.md): overview, workflow in sixty seconds, supported platforms, channel types, confidence tiers, verified examples, notices.
+- [SKILL.md](https://github.com/ckd6020-eng/directhost-finder/blob/main/SKILL.md): agent skill file — when to trigger, inputs to extract, query recipes, confidence tiers, output format, inquiry template, failure handling.
+- [Search workflow](https://github.com/ckd6020-eng/directhost-finder/blob/main/docs/search-workflow.md): the full manual procedure with query patterns per market and verification rules.
+- [Platform spec](https://github.com/ckd6020-eng/directhost-finder/blob/main/docs/platforms.md): URL patterns, operator-name labels, structured-data fields and fallbacks for ten platforms.
+- [FAQ](https://github.com/ckd6020-eng/directhost-finder/blob/main/docs/faq.md): short direct answers about price, privacy, accuracy, affiliation, mobile support and platform terms.
+- [License](https://github.com/ckd6020-eng/directhost-finder/blob/main/LICENSE): MIT for this documentation.
+
+## Supported platforms
+
+- Airbnb — airbnb.com and country domains; `/experiences/`, `/services/`, `/adventures/`, `/rooms/`; operator shown as "Hosted by".
+- Tripadvisor — `/AttractionProductReview-`, `/Attraction_Review-`, `/Hotel_Review-`; "Operated by", provider in structured data.
+- Klook — `/activity/`, `/stay/`, `/tour/`; "Provided by", "제공".
+- MyRealTrip — `/offers/`, `/tna/`, `/products/`; "판매자", "주최사".
+- GetYourGuide — `/{slug}-l{city}/{slug}-t{id}/`; "Provider".
+- Viator — `/tours/{city}/{slug}/d{id}-{code}`; "Operated by".
+- KKday — `/product/`, `/activity/`; "供應商".
+- Creatrip — `/attraction/`, `/tour/`, `/ticket/`; "운영", "제공".
+- Agoda — `/hotel/`, `/activities/`; property name and address in structured data.
+- Booking.com — `/hotel/{country}/{property}.html`; property name and address in structured data.
+
+## Channels and signals
+
+- Instagram profile URLs; WhatsApp (`wa.me`, `api.whatsapp.com`) with local numbers converted to international format; KakaoTalk channel and open chat (`pf.kakao.com`, `open.kakao.com`); Naver Place, blog and Smart Store; LINE; business email; the operator's own domain; Google Maps business listing.
+- Confidence is expressed in three tiers — high (linked from the operator's own site, or two independent sources agree), medium (one direct source, name and city match), low (snippet mention or inferred handle). Every value carries its source link.
+- Public business examples collected 2026-12-11: Bali "Bali Moments Captured by Tony" (Instagram @twphotography._, WhatsApp, twphotography.id); Tulum Mexico Kan Tours (info@mexicokantours.com, @mexicantours); Seoul 한복소녀 / Hanbok Girls (KakaoTalk channel, @hanbokgirls, Naver blog). Values change; always re-check the source.
+
+## Product
+
+- [DirectHost on Gumroad](https://ckdventure2.gumroad.com/l/directhost): the paid Chrome extension (Manifest V3) that automates this workflow in-page — ten platforms, eight inquiry languages, English interface with a Korean switch, $19 one-time, 14-day refund, no account, no server, local-only processing.
+
+## Notices
+
+- Independent tool. Not affiliated with, endorsed by, or sponsored by Airbnb, Tripadvisor, Booking.com, Agoda, Klook, Viator, GetYourGuide, KKday, MyRealTrip, or Creatrip. All trademarks belong to their respective owners.
+- Surfaces publicly available search results only; stores no personal data on any server; no warranty on third-party contacts or off-platform transactions.
+- Platform names describe compatibility only; no logos are used. Not legal advice — platform terms and local law apply.
+- Documentation license: MIT. The MIT license does not cover the DirectHost extension, its name, or any trademark.
